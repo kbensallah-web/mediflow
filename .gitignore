@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.env.local
+ml/data/
+*.csv
+*.rdata
+node_modules/
+dist/
+.vscode/
+.idea/
+*.log

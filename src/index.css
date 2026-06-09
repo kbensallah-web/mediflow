@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Core palette ──────────────────────────────────────────── */
+  --color-navy: #0A1628;
+  --color-navy-light: #122040;
+  --color-navy-border: #1E3358;
+  --color-teal: #00D4AA;
+  --color-teal-dim: #00B890;
+  --color-teal-muted: rgba(0, 212, 170, 0.12);
+
+  /* Triage */
+  --color-critical: #FF4757;
+  --color-critical-bg: rgba(255, 71, 87, 0.10);
+  --color-urgent: #FFA502;
+  --color-urgent-bg: rgba(255, 165, 2, 0.10);
+  --color-stable: #2ED573;
+  --color-stable-bg: rgba(46, 213, 115, 0.10);
+  --color-routine: #54A0FF;
+  --color-routine-bg: rgba(84, 160, 255, 0.10);
+
+  /* Surfaces */
+  --color-surface: #F4F7FB;
+  --color-surface-card: #FFFFFF;
+  --color-surface-dim: #E8EDF5;
+  --color-surface-container: #EEF2F8;
+
+  /* Text */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94A3B8;
+  --color-text-on-navy: #E2E8F0;
+  --color-text-on-teal: #0A1628;
+
+  /* Borders */
+  --color-border: #DDE3EE;
+  --color-border-strong: #C4CEE0;
+
+  /* Legacy compat (used by existing components) */
+  --color-primary: #0A1628;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #122040;
+  --color-on-primary-container: #94A3B8;
+  --color-secondary: #006591;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #00D4AA;
+  --color-on-secondary-container: #0A1628;
+  --color-error: #FF4757;
+  --color-on-error: #ffffff;
+  --color-error-container: rgba(255, 71, 87, 0.15);
+  --color-on-error-container: #FF4757;
+  --color-background: #F4F7FB;
+  --color-on-background: #0F172A;
+  --color-surface-variant: #E8EDF5;
+  --color-on-surface: #0F172A;
+  --color-on-surface-variant: #475569;
+  --color-outline: #C4CEE0;
+  --color-outline-variant: #DDE3EE;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #EEF2F8;
+  --color-surface-container-high: #E2E8F3;
+  --color-surface-container-highest: #D8E0EE;
+  --color-inverse-surface: #1E3358;
+  --color-inverse-on-surface: #E2E8F0;
+  --color-triage-critical: #FF4757;
+  --color-triage-urgent: #FFA502;
+  --color-triage-stable: #2ED573;
+  --color-triage-routine: #54A0FF;
+  --color-tertiary: #0A1628;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #0b1c30;
+  --color-on-tertiary-container: #94A3B8;
+  --color-secondary-fixed: #C9E6FF;
+  --color-secondary-fixed-dim: #89CEFF;
+  --color-on-secondary-fixed: #001E2F;
+  --color-on-secondary-fixed-variant: #004C6E;
+  --color-on-primary-fixed: #131B2E;
+  --color-on-primary-fixed-variant: #3F465C;
+  --color-primary-fixed: #DAE2FD;
+  --color-primary-fixed-dim: #BEC6E0;
+
+  /* ── Typography ────────────────────────────────────────────── */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --spacing-gutter: 16px;
+}
+
+/* ── Base ──────────────────────────────────────────────────────── */
+@layer base {
+  body {
+    @apply bg-surface text-text-primary font-sans antialiased;
+    min-height: 100dvh;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────────────── */
+@layer utilities {
+
+  /* Backgrounds */
+  .bg-navy {
+    background-color: var(--color-navy);
+  }
+
+  .bg-navy-light {
+    background-color: var(--color-navy-light);
+  }
+
+  .bg-teal {
+    background-color: var(--color-teal);
+  }
+
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+
+  .bg-surface-card {
+    background-color: var(--color-surface-card);
+  }
+
+  /* Text */
+  .text-teal {
+    color: var(--color-teal);
+  }
+
+  .text-navy {
+    color: var(--color-navy);
+  }
+
+  .text-critical {
+    color: var(--color-critical);
+  }
+
+  .text-urgent {
+    color: var(--color-urgent);
+  }
+
+  .text-stable {
+    color: var(--color-stable);
+  }
+
+  .text-routine {
+    color: var(--color-routine);
+  }
+
+  .text-muted {
+    color: var(--color-text-muted);
+  }
+
+  .text-secondary-txt {
+    color: var(--color-text-secondary);
+  }
+
+  /* Borders */
+  .border-teal {
+    border-color: var(--color-teal);
+  }
+
+  .border-navy {
+    border-color: var(--color-navy-border);
+  }
+
+  .border-critical {
+    border-color: var(--color-critical);
+  }
+
+  .border-urgent {
+    border-color: var(--color-urgent);
+  }
+
+  .border-stable {
+    border-color: var(--color-stable);
+  }
+
+  .border-routine {
+    border-color: var(--color-routine);
+  }
+
+  /* Font families */
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-ibm {
+    font-family: var(--font-sans);
+  }
+
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  /* Navy card (sidebar / header elements) */
+  .navy-card {
+    background-color: var(--color-navy-light);
+    border: 1px solid var(--color-navy-border);
+  }
+
+  /* ── Animations ─────────────────────────────────────────────── */
+
+  /* Breathing dot for live indicators */
+  .live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--color-teal);
+    animation: breathe 2s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.5;
+      transform: scale(0.7);
+    }
+  }
+
+  /* Slow pulse for critical cards */
+  .pulse-critical {
+    animation: pulse-crit 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-crit {
+
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 71, 87, 0);
+    }
+
+    50% {
+      box-shadow: 0 0 0 6px rgba(255, 71, 87, 0.15);
+    }
+  }
+
+  /* Slide-in for new queue entries */
+  .queue-enter {
+    animation: queue-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes queue-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Fade up */
+  .fade-up {
+    animation: fade-up 0.4s ease-out forwards;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Pulse slow (legacy compat) */
+  .pulse-slow {
+    animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  /* Animate critical (legacy compat) */
+  .animate-critical-pulse {
+    animation: pulse-crit 2.2s ease-in-out infinite;
+  }
+
+  /* Clinical dot-grid background */
+  .clinical-mesh {
+    background-color: var(--color-surface);
+    background-image: radial-gradient(circle, #CBD5E1 0.6px, transparent 0.6px);
+    background-size: 22px 22px;
+  }
+
+  /* Triage bar colors */
+  .bar-critical {
+    background-color: var(--color-critical);
+  }
+
+  .bar-urgent {
+    background-color: var(--color-urgent);
+  }
+
+  .bar-stable {
+    background-color: var(--color-stable);
+  }
+
+  .bar-routine {
+    background-color: var(--color-routine);
+  }
+
+  /* Spin animation override */
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
